@@ -45,3 +45,11 @@ def update_item(item_id: int, item: Item):
         raise HTTPException(status_code=404, detail="Item not found")
     items_db[item_id] = item
     return {"message": "Item updated", "item": item}
+
+@app.get("/items/search/")
+def search_items(min_price: float = 0, max_price: float = float("inf")):
+    results = {
+        item_id: item for item_id, item in items_db.items()
+        if min_price <= item.price <= max_price
+    }
+    return {"count": len(results), "items": results}
