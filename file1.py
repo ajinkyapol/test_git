@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 
-app = FastAPI(title="Sample API", version="1.0.0")
+app = FastAPI(title="Sample API", version="1.1.0")
 
 class Item(BaseModel):
     name: str
